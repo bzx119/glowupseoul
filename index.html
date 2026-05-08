@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Glowup Seoul — Find Your Best Clinic in Korea</title>
+<meta name="description" content="Seoul's premier medical beauty concierge. 1:1 VIP service. Ministry of Health & Welfare registered."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#FAF8F5;--deep:#1A1614;--warm:#8B6B4A;--rose:#C4907A;--gold:#C9A96E;--light-rose:#F2E8E3;--muted:#6B5B52;--border:#E8DDD6}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--deep);overflow-x:hidden}
+*{box-sizing:border-box}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(250,248,245,0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.logo-icon{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#C4907A,#C9A96E);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:15px;height:15px}
+.logo-text-main{font-family:'Raleway',sans-serif;font-size:1rem;font-weight:300;letter-spacing:0.22em;color:var(--deep);line-height:1}
+.logo-text-main span{color:var(--rose)}
+.logo-text-sub{font-size:0.46rem;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;gap:0;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.78rem;letter-spacing:0.07em;padding:0.4rem 0.9rem;transition:color 0.2s;border-bottom:2px solid transparent;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--deep)}
+.nav-links a.active{border-bottom:2px solid var(--rose)}
+.nav-cta{background:var(--deep)!important;color:var(--cream)!important;padding:0.45rem 1.2rem!important;border-radius:2rem!important;border-bottom:none!important}
+.nav-hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px}
+.nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--deep)}
+
+/* PAGES */
+.page{display:none;animation:fadeUp 0.5s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* SHARED */
+.section-label{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--warm);margin-bottom:0.8rem}
+.section-label.gold{color:var(--gold)}
+.section-h2{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;line-height:1.18;margin-bottom:0.8rem}
+.section-h2 em{font-style:italic;color:var(--rose)}
+.section-h2.light{color:white}
+.section-h2.light em{color:var(--rose)}
+.btn-primary{background:var(--deep);color:var(--cream);padding:0.85rem 2rem;border:none;font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:0.12em;cursor:pointer;text-transform:uppercase;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--warm)}
+.btn-secondary{color:var(--muted);font-size:0.82rem;cursor:pointer;border:none;background:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s;text-decoration:none;letter-spacing:0.05em;font-family:'DM Sans',sans-serif}
+.btn-secondary:hover{color:var(--deep)}
+.btn-rose{background:var(--rose);color:white;padding:0.85rem 2rem;border:none;font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.2s}
+.btn-rose:hover{background:var(--warm)}
+.btn-outline-light{padding:0.85rem 2rem;border:1px solid rgba(255,255,255,0.3);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:0.12em;cursor:pointer;text-transform:uppercase;color:rgba(255,255,255,0.75);text-decoration:none;display:inline-block;transition:all 0.2s;margin-left:1rem}
+.btn-outline-light:hover{border-color:white;color:white}
+.divider{height:1px;background:var(--border)}
+.hero-label{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--warm);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem}
+.hero-label::before{content:'';width:20px;height:1px;background:var(--gold)}
+.page-h1{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;line-height:1.1;margin-bottom:1rem}
+.page-h1 em{font-style:italic;color:var(--rose)}
+
+/* HOME */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 3rem 3rem;gap:4rem;max-width:1200px;margin:0 auto}
+.hero-tag{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.7rem;letter-spacing:0.2em;color:var(--warm);text-transform:uppercase;margin-bottom:1.5rem}
+.hero-tag::before{content:'';display:inline-block;width:20px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:3.6rem;line-height:1.08;font-weight:300;margin-bottom:0.4rem}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--warm);margin-bottom:1.5rem;font-style:italic}
+.verified-badge{display:inline-flex;align-items:center;gap:0.6rem;background:white;border:1px solid var(--border);padding:0.5rem 1rem;border-radius:2rem;font-size:0.7rem;letter-spacing:0.08em;color:var(--warm);margin-bottom:1.8rem}
+.verified-dot{width:7px;height:7px;border-radius:50%;background:#4CAF50;flex-shrink:0}
+.hero-desc{font-size:0.88rem;color:var(--muted);max-width:420px;line-height:1.9;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.hero-visual{position:relative;height:540px}
+.hero-img-frame{position:absolute;inset:0;background:linear-gradient(135deg,var(--light-rose),#E8D5CD);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-img-inner{width:88%;height:84%;background:linear-gradient(160deg,#D4A89A 0%,#B07A6A 40%,#8B5E52 100%);display:flex;align-items:center;justify-content:center}
+.hero-img-inner span{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:rgba(255,255,255,0.55);letter-spacing:0.3em;font-style:italic}
+.hero-badge{position:absolute;bottom:2rem;left:-1.5rem;background:white;border:1px solid var(--border);padding:1rem 1.4rem;box-shadow:0 8px 32px rgba(0,0,0,0.06)}
+.hero-badge-num{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--deep)}
+.hero-badge-txt{font-size:0.68rem;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase}
+.hero-badge2{position:absolute;top:2rem;right:-1rem;background:var(--deep);padding:0.9rem 1.3rem}
+.hero-badge2 span{font-size:0.68rem;letter-spacing:0.12em;color:rgba(255,255,255,0.55);text-transform:uppercase;display:block}
+.hero-badge2 strong{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);font-weight:400}
+.trust-bar{padding:1.6rem 3rem;display:flex;justify-content:center;gap:3rem;align-items:center;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:0.5rem;color:var(--muted);font-size:0.75rem;letter-spacing:0.07em}
+.trust-dot{width:5px;height:5px;border-radius:50%;background:var(--rose);flex-shrink:0}
+.vip-section{background:var(--deep);padding:5.5rem 3rem}
+.vip-inner{max-width:1200px;margin:0 auto}
+.vip-intro{font-size:0.88rem;color:rgba(255,255,255,0.45);max-width:540px;line-height:1.9;margin-bottom:3rem}
+.vip-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08)}
+.vip-card{background:var(--deep);padding:2.2rem 1.8rem;position:relative;transition:background 0.3s}
+.vip-card:hover{background:#231E1B}
+.vip-card-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:rgba(255,255,255,0.05);position:absolute;top:1rem;right:1.2rem;line-height:1}
+.vip-icon{width:40px;height:40px;border:1px solid rgba(201,169,110,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1rem;color:var(--gold)}
+.vip-card-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-bottom:0.7rem;color:white}
+.vip-card-desc{font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.9}
+.vip-card-hl{margin-top:1rem;padding-top:0.9rem;border-top:1px solid rgba(255,255,255,0.07);font-size:0.7rem;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase}
+.vip-bottom{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);margin-top:1px}
+.free-banner{margin-top:2.5rem;border:1px solid rgba(201,169,110,0.2);padding:1.6rem 1.8rem;display:flex;align-items:flex-start;gap:1.2rem}
+.free-banner-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold);margin-bottom:0.4rem}
+.free-banner-desc{font-size:0.81rem;color:rgba(255,255,255,0.45);line-height:1.9}
+.stats-band{padding:3.5rem 3rem}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stat-item{padding:1rem 2rem;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--deep);line-height:1}
+.stat-unit{font-size:0.9rem;color:var(--warm)}
+.stat-lbl{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:0.4rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.service-card{padding:1.8rem;border:1px solid var(--border);background:white;transition:all 0.3s;cursor:pointer;position:relative;overflow:hidden}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;height:2px;width:0;background:var(--rose);transition:width 0.3s}
+.service-card:hover::after{width:100%}
+.service-icon{width:36px;height:36px;border-radius:50%;background:var(--light-rose);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:0.95rem}
+.service-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:0.4rem}
+.service-desc{font-size:0.8rem;color:var(--muted);line-height:1.8}
+.process-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:3rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:2rem;left:10%;right:10%;height:1px;background:rgba(255,255,255,0.1)}
+.step{text-align:center;padding:0 0.8rem}
+.step-num{width:60px;height:60px;border:1px solid rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);background:var(--deep);position:relative;z-index:1}
+.step-title{font-size:0.79rem;font-weight:500;margin-bottom:0.4rem;color:white}
+.step-desc{font-size:0.73rem;color:rgba(255,255,255,0.45);line-height:1.7}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.testi-card{border:1px solid var(--border);padding:1.6rem;background:white}
+.stars{color:var(--gold);font-size:0.75rem;letter-spacing:2px;margin-bottom:0.9rem}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:0.98rem;font-style:italic;line-height:1.8;color:var(--deep);margin-bottom:1.2rem}
+.testi-quote::before{content:'\201C';font-size:1.8rem;color:var(--rose);line-height:0;vertical-align:-0.35em;margin-right:0.1rem}
+.testi-meta{display:flex;align-items:center;gap:0.8rem}
+.testi-avatar{width:34px;height:34px;border-radius:50%;background:var(--light-rose);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:0.85rem;font-weight:600;color:var(--warm);flex-shrink:0}
+.testi-name{font-size:0.8rem;font-weight:500}
+.testi-country{font-size:0.7rem;color:var(--muted)}
+
+/* SERVICES */
+.page-hero-2col{padding:7rem 3rem 4rem;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.tier-toggle{display:inline-flex;border:1px solid var(--border);background:white;border-radius:3rem;padding:0.3rem;gap:0.2rem;margin-bottom:2rem}
+.tier-btn{padding:0.55rem 1.6rem;border-radius:2rem;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:0.78rem;letter-spacing:0.08em;cursor:pointer;transition:all 0.25s;color:var(--muted)}
+.tier-btn.active{background:var(--deep);color:var(--cream)}
+.tier-btn.premium.active{background:var(--gold);color:var(--deep)}
+.tier-content{display:none;animation:fadeUp 0.35s ease both}
+.tier-content.visible{display:block}
+.tier-band{padding:3rem}
+.tier-band.care{background:var(--light-rose)}
+.tier-band.premium{background:var(--deep)}
+.tier-band-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.tier-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 0.9rem;border-radius:2rem;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.9rem}
+.tier-badge.care{background:white;color:var(--warm);border:1px solid var(--border)}
+.tier-badge.premium{background:rgba(201,169,110,0.12);color:var(--gold);border:1px solid rgba(201,169,110,0.3)}
+.tier-h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;line-height:1.15;margin-bottom:0.7rem}
+.steps-section{padding:4rem 3rem;max-width:1200px;margin:0 auto}
+.steps-list{display:flex;flex-direction:column;border-top:1px solid var(--border);margin-top:2rem}
+.step-row{display:grid;grid-template-columns:52px 1fr;gap:1.5rem;padding:1.6rem 0;border-bottom:1px solid var(--border);align-items:start}
+.step-num-sm{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--rose);line-height:1;opacity:0.5}
+.step-title-sm{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:0.4rem}
+.step-desc-sm{font-size:0.8rem;color:var(--muted);line-height:1.85}
+.step-pills{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.7rem}
+.step-pill{padding:0.22rem 0.65rem;border:1px solid var(--border);border-radius:2rem;font-size:0.67rem;letter-spacing:0.06em;color:var(--muted)}
+.compare-section{background:var(--deep);padding:4.5rem 3rem}
+.compare-inner{max-width:1000px;margin:0 auto}
+.compare-table{width:100%;margin-top:2rem;border-collapse:collapse}
+.compare-table th{padding:0.9rem 1.4rem;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:500;text-align:left}
+.compare-table th:first-child{color:rgba(255,255,255,0.35);width:55%}
+.compare-table th.care-col{color:var(--rose)}
+.compare-table th.premium-col{color:var(--gold)}
+.compare-table td{padding:0.85rem 1.4rem;border-top:1px solid rgba(255,255,255,0.06);font-size:0.8rem;vertical-align:middle}
+.compare-table td:first-child{color:rgba(255,255,255,0.5)}
+.check-yes{color:#4CAF50}.check-gold{color:var(--gold)}.check-no{color:rgba(255,255,255,0.15)}
+.tx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:2.5rem}
+.tx-card{background:var(--cream);padding:1.7rem;transition:background 0.25s}
+.tx-card:hover{background:white}
+.tx-num{font-family:'Cormorant Garamond',serif;font-size:0.82rem;color:var(--rose);letter-spacing:0.1em;margin-bottom:0.6rem}
+.tx-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:0.5rem}
+.tx-list{list-style:none;display:flex;flex-direction:column;gap:0.25rem}
+.tx-list li{font-size:0.76rem;color:var(--muted);padding-left:0.7rem;position:relative;line-height:1.6}
+.tx-list li::before{content:'–';position:absolute;left:0;color:var(--rose)}
+
+/* HOW IT WORKS */
+.fears-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.07)}
+.fear-card{background:var(--deep);padding:2rem 1.8rem;transition:background 0.25s}
+.fear-card:hover{background:#231E1B}
+.fear-q{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(255,255,255,0.58);font-style:italic;margin-bottom:0.9rem;line-height:1.5}
+.fear-q::before{content:'\201C';color:var(--rose);font-size:1.4rem;line-height:0;vertical-align:-0.3em;margin-right:0.1rem}
+.fear-a{font-size:0.79rem;color:rgba(255,255,255,0.42);line-height:1.9}
+.fear-a strong{color:rgba(255,255,255,0.72);font-weight:500}
+.tl-toggle{display:flex;gap:0.8rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.tl-btn{padding:0.5rem 1.3rem;border:1px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.76rem;letter-spacing:0.08em;cursor:pointer;transition:all 0.2s;color:var(--muted);border-radius:2rem}
+.tl-btn.active{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.tl-timeline{display:none}
+.tl-timeline.visible{display:block}
+.tl-day{display:grid;grid-template-columns:90px 1fr;border-bottom:1px solid var(--border)}
+.tl-day:first-child{border-top:1px solid var(--border)}
+.tl-left{padding:1.6rem 1.2rem 1.6rem 0;border-right:1px solid var(--border)}
+.tl-day-label{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.2rem}
+.tl-day-num{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--rose);line-height:1}
+.tl-right{padding:1.6rem 0 1.6rem 1.8rem}
+.tl-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;margin-bottom:0.4rem}
+.tl-desc{font-size:0.79rem;color:var(--muted);line-height:1.85}
+.tl-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.7rem}
+.tl-tag{padding:0.2rem 0.65rem;border:1px solid var(--border);border-radius:2rem;font-size:0.66rem;letter-spacing:0.06em;color:var(--muted)}
+.checklist-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
+.checklist-col h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:1.2rem}
+.checklist-col h3 em{font-style:italic;color:var(--rose)}
+.check-list{display:flex;flex-direction:column;gap:0.7rem}
+.check-item{display:flex;align-items:flex-start;gap:0.8rem;padding:0.9rem 1.1rem;background:white;border:1px solid var(--border)}
+.check-box{width:18px;height:18px;border:1.5px solid var(--border);border-radius:3px;flex-shrink:0;margin-top:0.05rem;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--rose)}
+.check-text{font-size:0.8rem;color:var(--deep);line-height:1.55}
+.check-text span{display:block;font-size:0.7rem;color:var(--muted);margin-top:0.12rem}
+
+/* ABOUT */
+.story-grid{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start}
+.story-year{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;color:var(--light-rose);line-height:1;margin-bottom:0.4rem}
+.story-p{font-size:0.86rem;color:var(--muted);line-height:2;margin-bottom:1.2rem}
+.story-p strong{color:var(--deep);font-weight:500}
+.pull-quote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--deep);line-height:1.6;padding:1.5rem 1.8rem;border:1px solid var(--border);border-left:3px solid var(--rose);background:white;margin:1.8rem 0}
+.tl-rows{display:flex;flex-direction:column}
+.tl-row{display:grid;grid-template-columns:110px 1fr;gap:2rem;padding:1.8rem 0;border-bottom:1px solid rgba(255,255,255,0.07);align-items:start}
+.tl-row:first-child{border-top:1px solid rgba(255,255,255,0.07)}
+.tl-year-label{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);font-weight:300;line-height:1}
+.tl-year-sub{display:block;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.22);font-family:'DM Sans',sans-serif;margin-top:0.3rem}
+.tl-content-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:white;margin-bottom:0.4rem}
+.tl-content-desc{font-size:0.8rem;color:rgba(255,255,255,0.42);line-height:1.9}
+.tl-content-desc strong{color:rgba(255,255,255,0.72);font-weight:500}
+.verify-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.verify-card{background:var(--cream);padding:1.8rem 1.5rem;transition:background 0.25s}
+.verify-card:hover{background:white}
+.verify-num{font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-weight:300;color:var(--light-rose);line-height:1;margin-bottom:0.9rem}
+.verify-title{font-size:0.83rem;font-weight:500;margin-bottom:0.4rem}
+.verify-desc{font-size:0.76rem;color:var(--muted);line-height:1.85}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.val-card{background:white;border:1px solid var(--border);padding:2rem 1.8rem;position:relative;overflow:hidden}
+.val-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.val-card:hover::after{transform:scaleX(1)}
+.val-icon{font-size:1.2rem;margin-bottom:1rem;display:block}
+.val-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:0.5rem}
+.val-desc{font-size:0.79rem;color:var(--muted);line-height:1.9}
+.letter-section{padding:5rem 3rem;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.letter-body{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--deep);line-height:1.9}
+.letter-body p{margin-bottom:1.1rem}
+.message-card{border:1px solid var(--border);padding:1.4rem;background:white;margin-bottom:1rem}
+.msg-flag{font-size:1rem;margin-bottom:0.5rem;display:block}
+.msg-quote{font-family:'Cormorant Garamond',serif;font-size:0.97rem;font-style:italic;color:var(--deep);line-height:1.75;margin-bottom:0.7rem}
+.msg-quote::before{content:'\201C';font-size:1.5rem;color:var(--rose);line-height:0;vertical-align:-0.3em;margin-right:0.1rem}
+.msg-meta{font-size:0.72rem;color:var(--muted)}
+
+/* FAQ */
+.cat-tabs{display:flex;gap:0.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.cat-tab{padding:0.45rem 1.1rem;border:1px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.76rem;letter-spacing:0.08em;cursor:pointer;transition:all 0.2s;color:var(--muted);border-radius:2rem}
+.cat-tab:hover{border-color:var(--rose);color:var(--deep)}
+.cat-tab.active{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.faq-category{display:none}
+.faq-category.visible{display:block}
+.faq-cat-label{font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--warm);margin-bottom:1.2rem;padding-bottom:0.7rem;border-bottom:1px solid var(--border)}
+.faq-list{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:first-child{border-top:1px solid var(--border)}
+.faq-q{width:100%;text-align:left;padding:1.3rem 0;background:transparent;border:none;font-family:'DM Sans',sans-serif;font-size:0.86rem;color:var(--deep);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:2rem;transition:color 0.2s}
+.faq-q:hover,.faq-q.open{color:var(--rose)}
+.faq-icon{width:18px;height:18px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;flex-shrink:0;transition:all 0.25s;color:var(--muted)}
+.faq-q.open .faq-icon{background:var(--rose);border-color:var(--rose);color:white;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease}
+.faq-a.open{max-height:500px}
+.faq-a-inner{padding-bottom:1.4rem;font-size:0.82rem;color:var(--muted);line-height:1.95}
+.faq-a-inner strong{color:var(--deep);font-weight:500}
+.faq-highlight{display:inline-block;margin-top:0.7rem;padding:0.45rem 0.9rem;background:var(--light-rose);font-size:0.76rem;color:var(--warm);border-left:2px solid var(--rose)}
+
+/* CONTACT */
+.contact-opt{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;background:white;border:1px solid var(--border);text-decoration:none;transition:border-color 0.2s;margin-bottom:0.8rem}
+.contact-opt:hover{border-color:var(--rose)}
+.opt-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.95rem}
+.opt-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.opt-val{font-size:0.85rem;color:var(--deep);font-weight:500}
+.form-card{background:white;border:1px solid var(--border);padding:2.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{margin-bottom:1rem}
+.form-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.35rem}
+.form-input{width:100%;padding:0.72rem 0.9rem;border:1px solid var(--border);background:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.82rem;color:var(--deep);outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--rose)}
+.form-select{width:100%;padding:0.72rem 0.9rem;border:1px solid var(--border);background:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.82rem;color:var(--deep);outline:none;appearance:none}
+.form-textarea{width:100%;padding:0.72rem 0.9rem;border:1px solid var(--border);background:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.82rem;color:var(--deep);outline:none;resize:none;line-height:1.7}
+.submit-btn{width:100%;background:var(--deep);color:var(--cream);padding:0.9rem;border:none;font-family:'DM Sans',sans-serif;font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:background 0.2s}
+.submit-btn:hover{background:var(--warm)}
+.next-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:2.5rem}
+.next-card{background:var(--cream);padding:1.8rem}
+.next-num{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;color:var(--light-rose);margin-bottom:0.7rem}
+.next-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;margin-bottom:0.4rem}
+.next-desc{font-size:0.78rem;color:var(--muted);line-height:1.85}
+
+/* FOOTER */
+footer{background:#120F0D;color:rgba(255,255,255,0.35);padding:2.2rem 3rem;text-align:center}
+.footer-logo-wrap{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:0.4rem}
+.footer-logo-icon{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#C4907A,#C9A96E);display:flex;align-items:center;justify-content:center}
+.footer-logo-icon svg{width:11px;height:11px}
+.footer-logo-text{font-family:'Raleway',sans-serif;font-size:0.95rem;font-weight:300;letter-spacing:0.22em;color:white}
+.footer-logo-text span{color:var(--gold)}
+.footer-reg{font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.25);margin-bottom:1rem}
+.footer-links{display:flex;gap:1.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.footer-links a{color:rgba(255,255,255,0.3);text-decoration:none;font-size:0.73rem;letter-spacing:0.07em;transition:color 0.2s;cursor:pointer}
+.footer-links a:hover{color:rgba(255,255,255,0.75)}
+.footer-copy{font-size:0.65rem;letter-spacing:0.05em}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none;position:fixed;top:60px;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--border);flex-direction:column;padding:1rem 1.5rem;gap:0;z-index:99}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:0.7rem 0;border-bottom:1px solid var(--border)!important}
+  .nav-hamburger{display:flex}
+  .hero,.page-hero-2col,.tier-band-inner,.story-grid,.letter-section,.checklist-grid{grid-template-columns:1fr!important;gap:2rem!important}
+  .hero{padding:5.5rem 1.5rem 2.5rem;min-height:auto}
+  .hero-visual{height:280px}
+  .hero-badge{left:0!important}
+  .hero-badge2{right:0!important}
+  .vip-cards,.fears-grid,.services-grid,.testimonials,.values-grid,.verify-grid,.stats-inner,.vip-bottom{grid-template-columns:1fr!important}
+  .stat-item{border-right:none!important;border-bottom:1px solid var(--border)}
+  .process-steps{grid-template-columns:1fr 1fr!important}
+  .tx-grid,.next-steps{grid-template-columns:1fr!important}
+  .trust-bar{gap:1rem;padding:1.2rem 1.5rem}
+  .section-h2{font-size:2rem!important}
+  .hero h1{font-size:2.6rem}
+  .page-h1{font-size:2.4rem!important}
+  .steps-section,.compare-section,.steps-section{padding-left:1.5rem!important;padding-right:1.5rem!important}
+}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap" onclick="showPage('home')">
+    <div class="logo-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3C10 3 6 6 6 10C6 13 8 15 10 16C12 15 14 13 14 10C14 6 10 3 10 3Z" fill="white" opacity="0.95"/><circle cx="10" cy="10" r="2" fill="white" opacity="0.65"/></svg></div>
+    <div><div class="logo-text-main">GLOWUP <span>SEOUL</span></div><div class="logo-text-sub">Find Your Best Clinic in Korea</div></div>
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a onclick="showPage('howitworks')" id="nav-howitworks">How It Works</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+    <li><a onclick="showPage('faq')" id="nav-faq">FAQ</a></li>
+    <li><a onclick="showPage('contact')" class="nav-cta">Free Consultation</a></li>
+  </ul>
+  <div class="nav-hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="hero-tag">Seoul · Korea's Premier Medical Beauty Concierge</div>
+      <h1>Your Skin.<br>Your <em>Story.</em><br>Seoul.</h1>
+      <p class="hero-sub">One coordinator. One journey. Entirely yours.</p>
+      <div class="verified-badge"><div class="verified-dot"></div>Officially Registered — Ministry of Health &amp; Welfare, Korea</div>
+      <p class="hero-desc">We connect international patients with Seoul's most trusted dermatology clinics — with dedicated 1:1 VIP concierge support from the moment you inquire to long after you return home.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" onclick="showPage('contact')">Start My Free Consultation</a>
+        <a class="btn-secondary" onclick="showPage('howitworks')">How it works →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-frame"><div class="hero-img-inner"><span>[ Clinic Photography ]</span></div></div>
+      <div class="hero-badge"><div class="hero-badge-num">500+</div><div class="hero-badge-txt">International Patients Served</div></div>
+      <div class="hero-badge2"><span>1:1 Dedicated Coordinator</span><strong>From Day One</strong></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="trust-bar">
+    <div class="trust-item"><div class="trust-dot"></div>Ministry of Health &amp; Welfare Registered</div>
+    <div class="trust-item"><div class="trust-dot"></div>Board-Certified Dermatologists Only</div>
+    <div class="trust-item"><div class="trust-dot"></div>1:1 VIP Personal Coordinator</div>
+    <div class="trust-item"><div class="trust-dot"></div>100% Free for Patients</div>
+    <div class="trust-item"><div class="trust-dot"></div>Full Pre &amp; Post-Care Support</div>
+  </div>
+  <div class="divider"></div>
+  <div class="vip-section">
+    <div class="vip-inner">
+      <div class="section-label gold">Our Signature Service</div>
+      <h2 class="section-h2 light" style="font-size:2.8rem">Not a booking app.<br><em>A personal concierge</em> — just for you.</h2>
+      <p class="vip-intro">Seoul has over 10,000 clinics. Choosing the right one requires expertise you shouldn't have to navigate alone. We do this every day, so you don't have to.</p>
+      <div class="vip-cards">
+        <div class="vip-card"><div class="vip-card-num">01</div><div class="vip-icon">✦</div><div class="vip-card-title">Personalized Skin Consultation</div><p class="vip-card-desc">Your coordinator understands your skin history, goals, and concerns before a single clinic is recommended.</p><div class="vip-card-hl">Tailored to your skin, not a template</div></div>
+        <div class="vip-card"><div class="vip-card-num">02</div><div class="vip-icon">◈</div><div class="vip-card-title">Handpicked Clinic &amp; Doctor Selection</div><p class="vip-card-desc">From 10,000+ clinics in Seoul, we identify the single best match — verified credentials, hygiene, patient outcomes.</p><div class="vip-card-hl">10,000+ clinics evaluated, only the best recommended</div></div>
+        <div class="vip-card"><div class="vip-card-num">03</div><div class="vip-icon">◇</div><div class="vip-card-title">Rigorous Doctor Verification</div><p class="vip-card-desc">Every doctor is board-certified and personally vetted by our team for credentials, track record, and patient care.</p><div class="vip-card-hl">Board-certified. Personally vetted. No exceptions.</div></div>
+      </div>
+      <div class="vip-bottom">
+        <div class="vip-card"><div class="vip-icon">⬡</div><div class="vip-card-title">Your Coordinator, Always By Your Side</div><p class="vip-card-desc">One dedicated coordinator manages everything — scheduling, clinic accompaniment, translation, and check-ins.</p><div class="vip-card-hl">1:1 dedicated support, start to finish</div></div>
+        <div class="vip-card"><div class="vip-icon">☽</div><div class="vip-card-title">Full Seoul Experience Curated</div><p class="vip-card-desc">Airport transfer, accommodation recommendations, aftercare kit, and ongoing remote follow-up after you return home.</p><div class="vip-card-hl">Before, during &amp; after — fully supported</div></div>
+      </div>
+      <div class="free-banner"><div style="font-size:1.3rem;flex-shrink:0;margin-top:0.1rem">◎</div><div><div class="free-banner-title">Our concierge service is completely free for you.</div><p class="free-banner-desc">We're compensated by our partner clinics through a referral arrangement — standard practice in medical tourism. You receive premium support at no extra cost, and we only earn when your treatment is successfully completed.</p></div></div>
+    </div>
+  </div>
+  <div class="stats-band" style="background:var(--light-rose)">
+    <div class="stats-inner">
+      <div class="stat-item"><div><span class="stat-num">500</span><span class="stat-unit">+</span></div><div class="stat-lbl">Patients Served</div></div>
+      <div class="stat-item"><div><span class="stat-num">10,000</span><span class="stat-unit">+</span></div><div class="stat-lbl">Clinics Evaluated</div></div>
+      <div class="stat-item"><div><span class="stat-num">98</span><span class="stat-unit">%</span></div><div class="stat-lbl">Satisfaction Rate</div></div>
+      <div class="stat-item"><div><span class="stat-num">25</span><span class="stat-unit">+</span></div><div class="stat-lbl">Countries Served</div></div>
+    </div>
+  </div>
+  <div style="padding:5rem 3rem;max-width:1200px;margin:0 auto">
+    <div class="section-label">Treatments We Curate</div>
+    <h2 class="section-h2">Seoul-Grade Skin <em>Expertise</em></h2>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">✦</div><div class="service-name">Laser &amp; Skin Resurfacing</div><p class="service-desc">CO2, Picosecond, IPL — targeting pigmentation, scars, texture, and anti-aging with precision.</p></div>
+      <div class="service-card"><div class="service-icon">◈</div><div class="service-name">Injectables &amp; Skin Boosters</div><p class="service-desc">Botox, fillers, Sculptra, Rejuran, and Korean skin booster protocols for lifting and hydration.</p></div>
+      <div class="service-card"><div class="service-icon">◇</div><div class="service-name">Medical-Grade Facials</div><p class="service-desc">Hydrafacial, LDM, Aquapeel — customized Korean clinical protocols for deep hydration and glow.</p></div>
+      <div class="service-card"><div class="service-icon">⬡</div><div class="service-name">Acne &amp; Scar Treatment</div><p class="service-desc">Comprehensive medical acne management combining lasers, peels, and prescriptions under specialist supervision.</p></div>
+      <div class="service-card"><div class="service-icon">◎</div><div class="service-name">Body Contouring</div><p class="service-desc">Non-surgical fat reduction, skin tightening, and cellulite treatments with minimal downtime.</p></div>
+      <div class="service-card"><div class="service-icon">☽</div><div class="service-name">Hair &amp; Scalp Restoration</div><p class="service-desc">PRP therapy, Exosome treatments, and specialized clinical programs for hair loss.</p></div>
+    </div>
+  </div>
+  <div style="background:var(--deep);padding:5rem 3rem">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-label gold">The Glowup Seoul Journey</div>
+      <h2 class="section-h2 light">Five Steps to Your <em>Best Skin</em></h2>
+      <div class="process-steps">
+        <div class="step"><div class="step-num">1</div><div class="step-title">Free Consultation</div><p class="step-desc">Share your concerns. We listen deeply before making any recommendations.</p></div>
+        <div class="step"><div class="step-num">2</div><div class="step-title">Clinic &amp; Doctor Match</div><p class="step-desc">We select the best clinic and doctor for your specific goals.</p></div>
+        <div class="step"><div class="step-num">3</div><div class="step-title">Arrive in Seoul</div><p class="step-desc">Airport pickup, check-in support, and pre-treatment briefing.</p></div>
+        <div class="step"><div class="step-num">4</div><div class="step-title">Treatment Day</div><p class="step-desc">Your Sisumate accompanies you, handles translation, and supports you throughout.</p></div>
+        <div class="step"><div class="step-num">5</div><div class="step-title">Aftercare &amp; Follow-up</div><p class="step-desc">Skincare kit + ongoing remote support after returning home.</p></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:5rem 3rem;max-width:1200px;margin:0 auto">
+    <div class="section-label">Patient Stories</div>
+    <h2 class="section-h2">Real Experiences, <em>Real Results</em></h2>
+    <div class="testimonials">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">Having a personal coordinator with me at every appointment made all the difference. I never felt lost or alone. My skin has genuinely transformed.</p><div class="testi-meta"><div class="testi-avatar">SL</div><div><div class="testi-name">Sarah L. 🇬🇧</div><div class="testi-country">London, UK · Laser + Rejuran</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">Glowup Seoul found exactly the right doctor for my acne scars. The 1:1 VIP service is worth every penny — truly felt like a VIP patient.</p><div class="testi-meta"><div class="testi-avatar">MK</div><div><div class="testi-name">Michelle K. 🇦🇺</div><div class="testi-country">Sydney, Australia · Acne Scar Treatment</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">From the airport to my follow-up calls after I got home, everything was taken care of. The results were beyond my expectations.</p><div class="testi-meta"><div class="testi-avatar">AN</div><div><div class="testi-name">Alysa N. 🇸🇬</div><div class="testi-country">Singapore · Pigmentation + Filler</div></div></div></div>
+    </div>
+  </div>
+  <div style="background:var(--light-rose);padding:5rem 3rem;text-align:center">
+    <div class="section-label" style="text-align:center">Start Your Journey</div>
+    <h2 class="section-h2" style="font-size:2.8rem">Ready for Your<br><em>Seoul Glow?</em></h2>
+    <p style="font-size:0.88rem;color:var(--muted);line-height:1.9;max-width:480px;margin:0.8rem auto 2.5rem">Book a free consultation with your dedicated coordinator. Tell us about your skin — we'll handle everything else.</p>
+    <a class="btn-primary" onclick="showPage('contact')">Book My Free Consultation</a>
+    <div style="display:flex;gap:0.5rem;justify-content:center;margin-top:1.5rem">
+      <span style="padding:0.3rem 0.9rem;border:1px solid var(--border);font-size:0.7rem;letter-spacing:0.1em;color:var(--muted);border-radius:2rem;background:white">English</span>
+      <span style="padding:0.3rem 0.9rem;border:1px solid var(--border);font-size:0.7rem;letter-spacing:0.1em;color:var(--muted);border-radius:2rem;background:white">中文</span>
+      <span style="padding:0.3rem 0.9rem;border:1px solid var(--border);font-size:0.7rem;letter-spacing:0.1em;color:var(--muted);border-radius:2rem;background:white">Bahasa</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div id="page-services" class="page">
+  <div class="page-hero-2col">
+    <div>
+      <div class="hero-label">Our Services</div>
+      <h1 class="page-h1">Two levels of care.<br><em>One standard of excellence.</em></h1>
+      <p style="font-size:0.87rem;color:var(--muted);line-height:1.9;margin-bottom:1.8rem">Both service tiers are completely free for patients. Choose the one that fits your journey.</p>
+      <div class="tier-toggle">
+        <button class="tier-btn active" onclick="showTier('care')">✦ Care</button>
+        <button class="tier-btn premium" onclick="showTier('premium')">◈ Premium Care</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.8rem">
+      <div style="background:white;border:1px solid var(--border);padding:1.1rem 1.4rem;display:flex;justify-content:space-between"><span style="font-size:0.78rem;color:var(--muted)">Concierge service cost</span><span style="font-size:0.78rem;color:#4CAF50;letter-spacing:0.08em">FREE for you</span></div>
+      <div style="background:white;border:1px solid var(--border);padding:1.1rem 1.4rem;display:flex;justify-content:space-between"><span style="font-size:0.78rem;color:var(--muted)">1:1 dedicated coordinator</span><span style="color:#4CAF50">✓</span></div>
+      <div style="background:white;border:1px solid var(--border);padding:1.1rem 1.4rem;display:flex;justify-content:space-between"><span style="font-size:0.78rem;color:var(--muted)">Sisumate on treatment day</span><span style="color:#4CAF50">✓</span></div>
+      <div style="background:white;border:1px solid var(--border);padding:1.1rem 1.4rem;display:flex;justify-content:space-between"><span style="font-size:0.78rem;color:var(--muted)">10,000+ clinics evaluated</span><span style="font-size:0.78rem;color:var(--warm)">Only the best recommended</span></div>
+    </div>
+  </div>
+
+  <div id="tier-care" class="tier-content visible">
+    <div class="tier-band care">
+      <div class="tier-band-inner" style="padding:3rem">
+        <div><div class="tier-badge care">✦ Care</div><h2 class="tier-h2" style="color:var(--deep)">Expert guidance for<br><em style="font-style:italic;color:var(--rose)">skin treatments.</em></h2><p style="font-size:0.83rem;color:var(--muted);line-height:1.9">Targeted dermatology and aesthetic procedures. Dedicated coordinator, verified clinic matching, and a Sisumate by your side.</p><div style="background:white;border:1px solid var(--border);padding:1rem 1.2rem;margin-top:1.2rem;font-size:0.8rem;color:var(--muted)">Best for: <strong style="color:var(--deep)">Laser, Botox, fillers, skin boosters, medical facials, acne care, body contouring</strong></div></div>
+        <div style="display:flex;flex-direction:column;gap:0.8rem">
+          <div style="background:white;border:1px solid var(--border);padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.78rem;color:var(--muted)">1:1 Coordinator</span><span style="color:#4CAF50">✓ Included</span></div>
+          <div style="background:white;border:1px solid var(--border);padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.78rem;color:var(--muted)">Sisumate on treatment day</span><span style="color:#4CAF50">✓ Included</span></div>
+          <div style="background:white;border:1px solid var(--border);padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.78rem;color:var(--muted)">1-week follow-up</span><span style="color:#4CAF50">✓ Included</span></div>
+          <div style="background:white;border:1px solid var(--border);padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.78rem;color:var(--muted)">Airport pickup</span><span style="color:rgba(0,0,0,0.25);font-size:0.8rem">Not included</span></div>
+          <div style="background:white;border:1px solid var(--border);padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.78rem;color:var(--muted)">Pharmacy + medications</span><span style="color:rgba(0,0,0,0.25);font-size:0.8rem">Not included</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="steps-section">
+      <div class="section-label">Care — Step by Step</div>
+      <h2 class="section-h2">What happens when <em>you choose Care</em></h2>
+      <div class="steps-list">
+        <div class="step-row"><div class="step-num-sm">01</div><div><div class="step-title-sm">First inquiry — we respond personally</div><p class="step-desc-sm">Reach out via WhatsApp, email, or our form. Your coordinator replies personally, usually within 24 hours.</p></div></div>
+        <div class="step-row"><div class="step-num-sm">02</div><div><div class="step-title-sm">Deep skin &amp; preference consultation</div><p class="step-desc-sm">We learn your skin concerns, goals, doctor preferences, and budget.</p><div class="step-pills"><span class="step-pill">Skin history</span><span class="step-pill">Treatment goals</span><span class="step-pill">Doctor preferences</span><span class="step-pill">Budget &amp; timing</span></div></div></div>
+        <div class="step-row"><div class="step-num-sm">03</div><div><div class="step-title-sm">Clinic &amp; doctor matching — verified &amp; vetted</div><p class="step-desc-sm">From 10,000+ clinics, we find your best match. Malpractice records, English ability, hygiene — all checked.</p><div class="step-pills"><span class="step-pill">Malpractice record check</span><span class="step-pill">English confirmed</span><span class="step-pill">Hygiene audit</span></div></div></div>
+        <div class="step-row"><div class="step-num-sm">04</div><div><div class="step-title-sm">Treatment day — your Sisumate is with you</div><p class="step-desc-sm">Your Sisumate accompanies you as your interpreter, carer, and emotional supporter. You will never feel left out or alone.</p></div></div>
+        <div class="step-row"><div class="step-num-sm">05</div><div><div class="step-title-sm">1-week follow-up</div><p class="step-desc-sm">Your coordinator personally checks in on your skin's progress and provides ongoing guidance — wherever you are.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tier-premium" class="tier-content">
+    <div class="tier-band premium">
+      <div class="tier-band-inner" style="padding:3rem">
+        <div><div class="tier-badge premium">◈ Premium Care</div><h2 class="tier-h2" style="color:white">Total support for<br><em style="color:var(--gold)">your transformation.</em></h2><p style="font-size:0.83rem;color:rgba(255,255,255,0.5);line-height:1.9">For surgical patients and significant treatments. Everything in Care, plus airport pickup, pharmacy with medication covered, and elevated personal attention throughout your Seoul stay.</p><div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:1rem 1.2rem;margin-top:1.2rem;font-size:0.8rem;color:rgba(255,255,255,0.5)">Best for: <strong style="color:var(--gold)">Surgery — typically ₩10,000,000+ (~$7,500 USD)</strong></div></div>
+        <div style="display:flex;flex-direction:column;gap:0.8rem">
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.78rem;color:rgba(255,255,255,0.5)">Everything in Care</span><span style="color:#4CAF50">✓</span></div>
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.78rem;color:rgba(255,255,255,0.5)">Airport pickup</span><span style="color:var(--gold)">✦ Premium</span></div>
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.78rem;color:rgba(255,255,255,0.5)">Pharmacy + medication covered</span><span style="color:var(--gold)">✦ Premium</span></div>
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.78rem;color:rgba(255,255,255,0.5)">Recovery &amp; stay planning</span><span style="color:var(--gold)">✦ Premium</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="steps-section">
+      <div class="section-label">Premium Care — Step by Step</div>
+      <h2 class="section-h2">What happens when <em>you choose Premium Care</em></h2>
+      <div class="steps-list">
+        <div class="step-row"><div class="step-num-sm">01</div><div><div class="step-title-sm">First inquiry — we respond personally</div><p class="step-desc-sm">Your coordinator replies personally, usually within 24 hours, to listen and understand your goals.</p></div></div>
+        <div class="step-row"><div class="step-num-sm">02</div><div><div class="step-title-sm">In-depth consultation — surgery &amp; life planning</div><p class="step-desc-sm">We discuss recovery timelines, Seoul stay duration, and accommodation options.</p></div></div>
+        <div class="step-row"><div class="step-num-sm">03</div><div><div class="step-title-sm">Surgical clinic &amp; surgeon matching</div><p class="step-desc-sm">We review surgical outcomes, board certifications, malpractice records, and English proficiency before any recommendation.</p></div></div>
+        <div class="step-row"><div class="step-num-sm">04</div><div><div class="step-title-sm" style="color:var(--warm)">✦ Airport pickup — we're there when you land</div><p class="step-desc-sm">Your coordinator meets you at Incheon or Gimpo airport from the moment you arrive.</p></div></div>
+        <div class="step-row"><div class="step-num-sm">05</div><div><div class="step-title-sm">Surgery day — your Sisumate never leaves your side</div><p class="step-desc-sm">Pre-surgery emotional support, real-time interpretation, patient advocacy, post-surgery check-in.</p></div></div>
+        <div class="step-row"><div class="step-num-sm">06</div><div><div class="step-title-sm" style="color:var(--warm)">✦ Pharmacy — medications fully covered</div><p class="step-desc-sm">Your Sisumate accompanies you to the pharmacy. Medication costs are covered as part of your package.</p></div></div>
+        <div class="step-row"><div class="step-num-sm">07</div><div><div class="step-title-sm">1-week follow-up — wherever you are</div><p class="step-desc-sm">Your coordinator checks in on your recovery and provides guidance remotely.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-section">
+    <div class="compare-inner">
+      <div class="section-label gold">Side by Side</div>
+      <h2 class="section-h2 light">Care vs. <em>Premium Care</em></h2>
+      <table class="compare-table">
+        <thead><tr><th></th><th class="care-col">✦ Care</th><th class="premium-col">◈ Premium Care</th></tr></thead>
+        <tbody>
+          <tr><td>1:1 Dedicated coordinator</td><td><span class="check-yes">✓</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td>Clinic &amp; doctor matching (verified)</td><td><span class="check-yes">✓</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td>Malpractice record check</td><td><span class="check-yes">✓</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td>Sisumate on treatment day</td><td><span class="check-yes">✓</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td>Real-time interpretation</td><td><span class="check-yes">✓</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td>1-week follow-up</td><td><span class="check-yes">✓</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td style="color:var(--gold)">Airport pickup</td><td><span class="check-no">—</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td style="color:var(--gold)">Pharmacy accompaniment</td><td><span class="check-no">—</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td style="color:var(--gold)">Post-op medications covered</td><td><span class="check-no">—</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td style="color:var(--gold)">Recovery &amp; stay planning</td><td><span class="check-no">—</span></td><td><span class="check-gold">✓</span></td></tr>
+          <tr><td>Cost to patient</td><td style="color:#4CAF50;font-size:0.76rem;letter-spacing:0.08em">FREE</td><td style="color:#4CAF50;font-size:0.76rem;letter-spacing:0.08em">FREE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="background:var(--light-rose);padding:5rem 3rem">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-label">Treatments We Arrange</div>
+      <h2 class="section-h2">Seoul's finest <em>dermatology &amp; aesthetics</em></h2>
+      <div class="tx-grid">
+        <div class="tx-card"><div class="tx-num">01 · Care</div><div class="tx-name">Laser &amp; Resurfacing</div><ul class="tx-list"><li>CO2 Fractional Laser</li><li>Picosecond Laser</li><li>IPL Photofacial</li><li>Nd:YAG Toning</li><li>V-Beam / Vascular</li></ul></div>
+        <div class="tx-card"><div class="tx-num">02 · Care</div><div class="tx-name">Injectables &amp; Boosters</div><ul class="tx-list"><li>Botulinum Toxin (Botox)</li><li>Dermal Fillers</li><li>Rejuran Healer</li><li>Skin Booster</li><li>Sculptra / PLLA</li></ul></div>
+        <div class="tx-card"><div class="tx-num">03 · Care</div><div class="tx-name">Medical Facials</div><ul class="tx-list"><li>Hydrafacial</li><li>LDM Ultrasound</li><li>Aquapeel</li><li>Exosome Therapy</li><li>K-Glow Protocol</li></ul></div>
+        <div class="tx-card" style="border-top:2px solid var(--gold)"><div class="tx-num" style="color:var(--gold)">04 · Premium Care</div><div class="tx-name">Facial Surgery</div><ul class="tx-list"><li>Rhinoplasty</li><li>Double Eyelid Surgery</li><li>Facial Contouring</li><li>Fat Grafting</li><li>Blepharoplasty</li></ul></div>
+        <div class="tx-card" style="border-top:2px solid var(--gold)"><div class="tx-num" style="color:var(--gold)">05 · Premium Care</div><div class="tx-name">Body Surgery</div><ul class="tx-list"><li>Liposuction</li><li>Breast Augmentation</li><li>Body Contouring</li><li>Arm / Thigh Lift</li><li>Abdominoplasty</li></ul></div>
+        <div class="tx-card"><div class="tx-num">06 · Care</div><div class="tx-name">Acne, Hair &amp; Scalp</div><ul class="tx-list"><li>Medical Acne Treatment</li><li>Scar Therapy</li><li>PRP Hair Treatment</li><li>Exosome Scalp Care</li><li>Chemical Peels</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--rose);padding:4.5rem 3rem;text-align:center">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:white;margin-bottom:0.8rem">Not sure which tier <em style="font-style:italic;color:rgba(255,255,255,0.7)">is right for you?</em></h2>
+    <p style="font-size:0.86rem;color:rgba(255,255,255,0.75);line-height:1.9;max-width:440px;margin:0 auto 2rem">Just reach out. Your coordinator will listen and advise — no pressure, no commitment.</p>
+    <a class="btn-primary" style="background:white;color:var(--rose)" onclick="showPage('contact')">Talk to a Coordinator</a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="page-howitworks" class="page">
+  <div style="padding:7rem 3rem 4rem;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:center">
+    <div>
+      <div class="hero-label">How It Works</div>
+      <h1 class="page-h1">What it's actually like<br>to come to <em>Seoul with us.</em></h1>
+      <p style="font-size:0.87rem;color:var(--muted);line-height:1.95;max-width:440px">You've probably got questions — and maybe a few nerves. This page walks you through exactly what to expect, from first contact to the day you get home.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0;border:1px solid var(--border);background:white">
+      <div style="padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem"><div style="font-size:1rem;width:28px;text-align:center">✈</div><div><div style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Days needed in Seoul</div><div style="font-size:0.86rem;color:var(--deep)">1–2 days skin · 7–10 days surgery</div></div></div>
+      <div style="padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem"><div style="font-size:1rem;width:28px;text-align:center">◷</div><div><div style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Book in advance</div><div style="font-size:0.86rem;color:var(--deep)">2–4 weeks recommended</div></div></div>
+      <div style="padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem"><div style="font-size:1rem;width:28px;text-align:center">💬</div><div><div style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">How we communicate</div><div style="font-size:0.86rem;color:var(--deep)">WhatsApp, email — always in English</div></div></div>
+      <div style="padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem"><div style="font-size:1rem;width:28px;text-align:center">◎</div><div><div style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">Cost to you</div><div style="font-size:0.86rem;color:#4CAF50;font-weight:500">100% free — always</div></div></div>
+    </div>
+  </div>
+
+  <div style="background:var(--deep);padding:5rem 3rem">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-label gold">We Hear You</div>
+      <h2 class="section-h2 light">The questions we get <em>asked most often.</em></h2>
+      <p style="font-size:0.86rem;color:rgba(255,255,255,0.42);line-height:1.9;max-width:500px;margin-bottom:2.5rem">If you've never done medical travel before, it's completely normal to feel uncertain.</p>
+      <div class="fears-grid">
+        <div class="fear-card"><div class="fear-q">What if I don't speak Korean?</div><p class="fear-a">Your <strong>Sisumate</strong> is with you the entire time — interpreting everything in real time, before, during, and after your procedure.</p></div>
+        <div class="fear-card"><div class="fear-q">How do I know the clinic is safe?</div><p class="fear-a">We verify every clinic — <strong>board certifications, malpractice records, hygiene, and patient outcomes</strong>. We'd never recommend somewhere we wouldn't send a family member.</p></div>
+        <div class="fear-card"><div class="fear-q">I'm traveling alone. Will I be okay?</div><p class="fear-a">You won't be alone. <strong>Your coordinator and Sisumate are your people in Seoul.</strong> Many of our patients travel solo — it's more common than you think.</p></div>
+        <div class="fear-card"><div class="fear-q">What if something goes wrong?</div><p class="fear-a">If any issue arises, <strong>your coordinator handles it immediately</strong> — contacting the clinic, arranging follow-up, staying with you until resolved.</p></div>
+        <div class="fear-card"><div class="fear-q">How do I know I'm getting a fair price?</div><p class="fear-a">We provide a <strong>full written quote before anything is booked</strong>. Because our fee comes from the clinic, we have no incentive to inflate your costs.</p></div>
+        <div class="fear-card"><div class="fear-q">I've heard scary stories about Korean surgery.</div><p class="fear-a">Those stories happen when people book without proper research. <strong>We exist precisely to prevent that.</strong> We've turned down popular clinics that didn't meet our standards.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:5rem 3rem;max-width:1200px;margin:0 auto">
+    <div class="section-label">Sample Itinerary</div>
+    <h2 class="section-h2">What your Seoul trip <em>actually looks like.</em></h2>
+    <p style="font-size:0.86rem;color:var(--muted);line-height:1.9;margin-bottom:2rem">Select your journey type below.</p>
+    <div class="tl-toggle">
+      <button class="tl-btn active" onclick="showTimeline('skin',this)">✦ Skin Treatment (1–2 days)</button>
+      <button class="tl-btn" onclick="showTimeline('surgery',this)">◈ Surgery (7 days)</button>
+    </div>
+    <div id="tl-skin" class="tl-timeline visible">
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">Before</div><div class="tl-day-num">—</div></div><div class="tl-right"><div class="tl-title">You reach out &amp; we consult</div><p class="tl-desc">Coordinator schedules consultation, researches and matches you with the ideal clinic, sends full written quote.</p><div class="tl-tags"><span class="tl-tag">WhatsApp / email</span><span class="tl-tag">Skin consultation</span><span class="tl-tag">Clinic matching</span><span class="tl-tag">Written quote</span></div></div></div>
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">Day</div><div class="tl-day-num">1</div></div><div class="tl-right"><div class="tl-title">Arrive in Seoul — treatment day</div><p class="tl-desc">Your Sisumate meets you and accompanies you to the clinic — interpreting throughout, then accompanying you to the pharmacy.</p><div class="tl-tags"><span class="tl-tag">Clinic accompaniment</span><span class="tl-tag">Interpretation</span><span class="tl-tag">Pharmacy visit</span><span class="tl-tag">Aftercare kit</span></div></div></div>
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">Day</div><div class="tl-day-num">2</div></div><div class="tl-right"><div class="tl-title">Optional follow-up &amp; skincare shopping</div><p class="tl-desc">Some treatments require a next-day check. Coordinator guides you to the best skincare shopping spots in Seoul.</p></div></div>
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">+7</div><div class="tl-day-num">days</div></div><div class="tl-right"><div class="tl-title">Your coordinator follows up</div><p class="tl-desc">One week after, wherever you are, your coordinator messages to check on your skin and provide guidance.</p></div></div>
+    </div>
+    <div id="tl-surgery" class="tl-timeline">
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">Before</div><div class="tl-day-num">—</div></div><div class="tl-right"><div class="tl-title">Deep consultation &amp; surgery planning</div><p class="tl-desc">Recovery timeline, Seoul stay requirements, surgeon matching and verification, pre-op consultation arranged.</p></div></div>
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">Day</div><div class="tl-day-num">1</div></div><div class="tl-right"><div class="tl-title" style="color:var(--warm)">✦ Airport pickup — we're there when you land</div><p class="tl-desc">Your coordinator meets you at Incheon or Gimpo airport and helps you settle in.</p><div class="tl-tags"><span class="tl-tag" style="border-color:rgba(201,169,110,0.4);color:var(--warm)">Premium Care</span><span class="tl-tag">Airport pickup</span><span class="tl-tag">Pre-op briefing</span></div></div></div>
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">Day</div><div class="tl-day-num">2</div></div><div class="tl-right"><div class="tl-title">Pre-operative consultation</div><p class="tl-desc">Your Sisumate accompanies you. Surgeon explains everything — all questions answered before you agree to anything.</p></div></div>
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">Day</div><div class="tl-day-num">3</div></div><div class="tl-right"><div class="tl-title">Surgery day — your Sisumate never leaves</div><p class="tl-desc">Emotional support before, liaison during, waiting for you when you come out. You are never alone.</p></div></div>
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">Day</div><div class="tl-day-num">4</div></div><div class="tl-right"><div class="tl-title" style="color:var(--warm)">✦ Pharmacy — medications covered &amp; explained</div><p class="tl-desc">Your Sisumate accompanies you to the pharmacy. Medication costs covered and explained fully in English.</p></div></div>
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">Days</div><div class="tl-day-num">5–7</div></div><div class="tl-right"><div class="tl-title">Recovery &amp; follow-up appointments</div><p class="tl-desc">Daily coordinator check-ins, follow-up appointments accompanied, recovery guidance throughout.</p></div></div>
+      <div class="tl-day"><div class="tl-left"><div class="tl-day-label">+7</div><div class="tl-day-num">days</div></div><div class="tl-right"><div class="tl-title">Back home — we still follow up</div><p class="tl-desc">One week post-surgery, your coordinator checks in on your recovery from wherever you are in the world.</p></div></div>
+    </div>
+  </div>
+
+  <div style="background:var(--light-rose);padding:5rem 3rem">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-label">Before You Come</div>
+      <h2 class="section-h2">Your pre-trip <em>checklist.</em></h2>
+      <div class="checklist-grid">
+        <div class="checklist-col"><h3>For <em>skin treatments</em></h3>
+          <div class="check-list">
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">Send clear photos of your skin concern<span>Natural lighting, no filters — front and side angles</span></div></div>
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">List skincare products you currently use<span>Especially retinoids, acids, or prescription creams</span></div></div>
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">Note any allergies or past skin reactions</div></div>
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">Stop retinoids 5–7 days before laser<span>We'll remind you exactly when</span></div></div>
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">Confirm your travel dates<span>So we can book clinic appointments around your schedule</span></div></div>
+          </div>
+        </div>
+        <div class="checklist-col"><h3>For <em>surgery</em></h3>
+          <div class="check-list">
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">Send photos from multiple angles<span>Front, side, and 3/4 view in natural lighting</span></div></div>
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">Share your full medical history<span>Past surgeries, medications, chronic conditions</span></div></div>
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">Stop blood-thinning medications 2 weeks before<span>We'll confirm the full list</span></div></div>
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">Plan at least 7–10 days in Seoul<span>Your coordinator will advise exact duration</span></div></div>
+            <div class="check-item"><div class="check-box">✓</div><div class="check-text">Plan return flight carefully<span>No flying within 48–72hrs post-op for most surgeries</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--deep);padding:5rem 3rem;text-align:center">
+    <div style="max-width:500px;margin:0 auto">
+      <div class="section-label gold" style="text-align:center">Ready to Start?</div>
+      <h2 class="section-h2 light">The first step is <em>just a message.</em></h2>
+      <p style="font-size:0.86rem;color:rgba(255,255,255,0.45);line-height:1.9;margin:0.8rem 0 2rem">No forms, no commitment. Just reach out and tell us what you're thinking about.</p>
+      <a class="btn-rose" onclick="showPage('contact')">Book My Free Consultation</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div style="padding:7rem 3rem 0;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end">
+    <div>
+      <div class="hero-label">About Glowup Seoul</div>
+      <h1 class="page-h1" style="font-size:3rem">Built by someone<br>who was asked<br><em>one too many times.</em></h1>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--warm);line-height:1.7;padding-left:1.4rem;border-left:2px solid var(--rose);margin-top:1.5rem">I didn't start this as a business. I started it because my friends kept asking me which clinic to trust — and I couldn't let them find out the hard way.</div>
+    </div>
+    <div style="background:linear-gradient(160deg,#D4A89A 0%,#B07A6A 50%,#7A4E42 100%);aspect-ratio:3/4;display:flex;align-items:flex-end;position:relative">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:rgba(255,255,255,0.5);letter-spacing:0.25em;font-style:italic">[ Photo of Romie ]</div>
+      <div style="position:relative;z-index:1;left:0;right:0;background:var(--deep);padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;width:100%">
+        <div><div style="font-family:'Raleway',sans-serif;font-size:1rem;font-weight:300;letter-spacing:0.15em;color:white">Romie</div><div style="font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)">Founder &amp; CEO, Glowup Seoul</div></div>
+        <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);letter-spacing:0.08em">Seoul · Est. 2022</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:5rem 3rem;max-width:1200px;margin:0 auto">
+    <div class="story-grid">
+      <div><div class="section-label">The Origin</div><div class="story-year">10</div><div style="font-size:0.74rem;color:var(--muted);letter-spacing:0.08em;line-height:1.7">years of research<br>behind every<br>recommendation</div></div>
+      <div>
+        <h2 class="section-h2">It started with a question.<br>Then <em>another. And another.</em></h2>
+        <p class="story-p">Over a decade ago, Romie was studying in the UK — far from Seoul, but never far from questions about it. Friends kept asking: <strong>"I'm going to Korea — which clinic should I go to?"</strong></p>
+        <p class="story-p">Rather than guessing, Romie started researching properly. <strong>Membership forums. Clinic staff communities. Patient review databases. Doctor credentials. Malpractice records.</strong> She built a picture of Seoul's aesthetic landscape that most people — even living in Seoul — simply didn't have.</p>
+        <div class="pull-quote">I wasn't just recommending clinics. I was making sure my friends wouldn't become a cautionary tale.</div>
+        <p class="story-p">Living in Seoul — the epicentre of K-beauty — Romie stayed close to every new treatment and development. <strong>Korean friends asked her too.</strong> Which procedure, which doctor, which clinic. Her knowledge and network grew together.</p>
+        <p class="story-p">After years of informal recommendations, the answer became obvious: turn it into something real. <strong>Glowup Seoul</strong> was born from that conviction. Three years in, the warm messages from patients remain Romie's greatest reward.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--deep);padding:5rem 3rem">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-label gold">Romie's Journey</div>
+      <h2 class="section-h2 light">10 years in the making. <em>3 years officially.</em></h2>
+      <div class="tl-rows">
+        <div class="tl-row"><div><div class="tl-year-label">2014<span class="tl-year-sub">London, UK</span></div></div><div><div class="tl-content-title">The first question — and the research begins</div><p class="tl-content-desc">Studying in the UK, Romie starts receiving questions from friends about Korean clinics. She begins <strong>systematic research</strong> — forums, staff communities, doctor verification.</p></div></div>
+        <div class="tl-row"><div><div class="tl-year-label">2014–21<span class="tl-year-sub">Seoul</span></div></div><div><div class="tl-content-title">Living in K-beauty's heartbeat</div><p class="tl-content-desc">Back in Seoul, Romie stays deeply embedded in the aesthetic medicine world — <strong>personally experiencing treatments</strong>, building clinic relationships, and staying ahead of every development.</p></div></div>
+        <div class="tl-row"><div><div class="tl-year-label">2022<span class="tl-year-sub">Launch</span></div></div><div><div class="tl-content-title">Glowup Seoul officially opens</div><p class="tl-content-desc">Glowup Seoul launches as a <strong>Ministry of Health &amp; Welfare registered foreign patient attraction agency</strong> — officially recognised by the Korean government.</p></div></div>
+        <div class="tl-row"><div><div class="tl-year-label">Today<span class="tl-year-sub">3 years on</span></div></div><div><div class="tl-content-title">500+ patients, 25+ countries</div><p class="tl-content-desc">Over 500 international patients from more than 25 countries have trusted Glowup Seoul. <strong>The messages they send afterwards</strong> remain Romie's greatest reward.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:5rem 3rem;max-width:1200px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:3rem;align-items:end">
+      <h2 class="section-h2">What Romie checks before every <em>single recommendation.</em></h2>
+      <p style="font-size:0.86rem;color:var(--muted);line-height:1.9">Every clinic and doctor in Romie's network has been personally vetted. If a clinic doesn't pass, it doesn't get recommended — regardless of how famous it is.</p>
+    </div>
+    <div class="verify-grid">
+      <div class="verify-card"><div class="verify-num">01</div><div class="verify-title">Medical track record</div><p class="verify-desc">Malpractice history and adverse outcome records reviewed through verified professional databases.</p></div>
+      <div class="verify-card"><div class="verify-num">02</div><div class="verify-title">Doctor credentials</div><p class="verify-desc">Board certification, years of experience, and specialisation matched to the patient's specific needs.</p></div>
+      <div class="verify-card"><div class="verify-num">03</div><div class="verify-title">English communication</div><p class="verify-desc">Can the doctor and staff communicate clearly in English? International patients deserve more than a translation app.</p></div>
+      <div class="verify-card"><div class="verify-num">04</div><div class="verify-title">Patient care quality</div><p class="verify-desc">Are patients treated with attentiveness and respect? Romie reviews testimonials, community feedback, and makes her own assessments.</p></div>
+    </div>
+  </div>
+
+  <div style="background:var(--light-rose);padding:5rem 3rem">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-label">What We Stand For</div>
+      <h2 class="section-h2">The values behind <em>every decision we make.</em></h2>
+      <div class="values-grid">
+        <div class="val-card"><span class="val-icon">✦</span><div class="val-title">Patient first — always</div><p class="val-desc">Every recommendation is based on what's genuinely best for the patient. Never on what's most profitable or convenient.</p></div>
+        <div class="val-card"><span class="val-icon">◈</span><div class="val-title">Radical honesty</div><p class="val-desc">We tell you what we actually think — even if that means recommending against a procedure or telling you a treatment won't give the result you're hoping for.</p></div>
+        <div class="val-card"><span class="val-icon">◇</span><div class="val-title">No one feels alone</div><p class="val-desc">Being in a foreign country, in a medical setting, in a language you don't speak — that's vulnerable. We make sure no patient ever experiences that alone.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="letter-section">
+    <div>
+      <div style="font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem">A Note from Romie</div>
+      <div class="letter-body">
+        <p>When I started recommending clinics to friends from the UK, I had no idea it would become this.</p>
+        <p>What I did know was that I couldn't send someone I cared about to a clinic I wasn't sure about. The research I did back then — the late nights on forums, the conversations with clinic staff — that was never work to me. It was just what you do for people you care about.</p>
+        <p>Glowup Seoul is that same thing, scaled up. Every patient who reaches out becomes, in a small way, someone I'm looking out for.</p>
+        <p>The messages I receive after — sometimes just a photo and a "thank you" — those are the reason I do this.</p>
+      </div>
+      <div style="margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--border)">
+        <div style="font-family:'Raleway',sans-serif;font-size:1.2rem;font-weight:300;letter-spacing:0.15em;color:var(--deep);margin-bottom:0.2rem">Romie</div>
+        <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)">Founder &amp; CEO · Glowup Seoul</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem">Messages from patients</div>
+      <div class="message-card"><span class="msg-flag">🇬🇧</span><div class="msg-quote">I genuinely felt like someone was looking out for me the whole time. I've never felt so cared for at a medical appointment in my life.</div><div class="msg-meta">Sarah L. · London · Laser + Rejuran</div></div>
+      <div class="message-card"><span class="msg-flag">🇦🇺</span><div class="msg-quote">Romie knew exactly which doctor would be right for my scar concerns. I'd been trying to find the right clinic for two years. She found it in a week.</div><div class="msg-meta">Michelle K. · Sydney · Acne Scar Treatment</div></div>
+      <div class="message-card"><span class="msg-flag">🇸🇬</span><div class="msg-quote">My Sisumate held my hand (literally) before the procedure. I cried a little — happy tears. It meant everything.</div><div class="msg-meta">Alysa N. · Singapore · Facial Surgery</div></div>
+    </div>
+  </div>
+
+  <div style="background:var(--deep);padding:4.5rem 3rem;text-align:center">
+    <h2 class="section-h2 light">Come to Seoul <em>with someone in your corner.</em></h2>
+    <p style="font-size:0.86rem;color:rgba(255,255,255,0.45);line-height:1.9;max-width:440px;margin:0.8rem auto 2rem">Reach out to Romie and the team. No pressure, no commitment, no such thing as a silly question.</p>
+    <a class="btn-rose" onclick="showPage('contact')">Start a Conversation</a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div id="page-faq" class="page">
+  <div style="padding:7rem 3rem 4rem;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center">
+    <div>
+      <div class="hero-label">Frequently Asked Questions</div>
+      <h1 class="page-h1">Every question deserves <em>an honest answer.</em></h1>
+      <p style="font-size:0.87rem;color:var(--muted);line-height:1.95;max-width:420px;margin-bottom:1.5rem">We've gathered the questions we hear most often. If you don't find what you need, just ask us directly.</p>
+      <input type="text" placeholder="Search questions..." oninput="filterFAQ(this.value)" style="width:100%;max-width:380px;padding:0.82rem 1rem;border:1px solid var(--border);background:white;font-family:'DM Sans',sans-serif;font-size:0.83rem;color:var(--deep);outline:none"/>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.7rem">
+      <div style="font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.2rem">Jump to a question</div>
+      <button style="padding:0.9rem 1.2rem;background:white;border:1px solid var(--border);font-size:0.8rem;color:var(--muted);cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;display:flex;justify-content:space-between" onclick="jumpFAQ('service')">Is your service really free? <span>→</span></button>
+      <button style="padding:0.9rem 1.2rem;background:white;border:1px solid var(--border);font-size:0.8rem;color:var(--muted);cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;display:flex;justify-content:space-between" onclick="jumpFAQ('safety')">How do you verify clinics? <span>→</span></button>
+      <button style="padding:0.9rem 1.2rem;background:white;border:1px solid var(--border);font-size:0.8rem;color:var(--muted);cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;display:flex;justify-content:space-between" onclick="jumpFAQ('travel')">How many days in Seoul? <span>→</span></button>
+      <button style="padding:0.9rem 1.2rem;background:white;border:1px solid var(--border);font-size:0.8rem;color:var(--muted);cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;display:flex;justify-content:space-between" onclick="jumpFAQ('cost')">How much do treatments cost? <span>→</span></button>
+    </div>
+  </div>
+
+  <div style="padding:0 3rem 5rem;max-width:1200px;margin:0 auto">
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="showFAQCat('all',this)">All Questions</button>
+      <button class="cat-tab" onclick="showFAQCat('service',this)">Our Service</button>
+      <button class="cat-tab" onclick="showFAQCat('safety',this)">Safety &amp; Trust</button>
+      <button class="cat-tab" onclick="showFAQCat('travel',this)">Travel &amp; Logistics</button>
+      <button class="cat-tab" onclick="showFAQCat('treatment',this)">Treatments</button>
+      <button class="cat-tab" onclick="showFAQCat('cost',this)">Costs &amp; Pricing</button>
+    </div>
+
+    <div id="faq-service" class="faq-category visible">
+      <div class="faq-cat-label">Our Service</div>
+      <div class="faq-list">
+        <div class="faq-item" data-cat="service"><button class="faq-q" onclick="toggleFAQ(this)">Is your concierge service really free for patients? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">Yes — completely. You pay nothing for our concierge service. We are compensated by our partner clinics through a referral arrangement — the standard model used in global medical tourism, similar to how travel agencies work with hotels.<br><br>You receive fully supported, premium experience at no extra cost. And because we only earn when your treatment is successfully completed, our incentives are entirely aligned with yours.<div class="faq-highlight">You pay only for your treatment — and we give you a full written quote before anything is booked.</div></div></div></div>
+        <div class="faq-item" data-cat="service"><button class="faq-q" onclick="toggleFAQ(this)">What is the difference between Care and Premium Care? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner"><strong>Care</strong> is designed for skin treatment patients — lasers, injectables, facials. It includes a 1:1 coordinator, clinic and doctor matching, Sisumate on treatment day, and a 1-week follow-up.<br><br><strong>Premium Care</strong> is for surgical patients (typically ₩10,000,000 / ~$7,500 USD and above). It includes everything in Care, plus airport pickup, pharmacy accompaniment with medication costs covered, and a higher level of personal support. Both are completely free for patients.</div></div></div>
+        <div class="faq-item" data-cat="service"><button class="faq-q" onclick="toggleFAQ(this)">What is a Sisumate? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">A Sisumate is your dedicated companion on treatment or surgery day — your <strong>interpreter, carer, and emotional supporter</strong> all in one. They accompany you to the clinic, interpret in real time, explain every procedure, advocate for your comfort, and make sure you never feel alone.<div class="faq-highlight">Many patients say their Sisumate was the part of the experience they valued most.</div></div></div></div>
+        <div class="faq-item" data-cat="service"><button class="faq-q" onclick="toggleFAQ(this)">How quickly will you respond after I reach out? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">We aim to respond within <strong>24 hours</strong> — and usually much sooner. WhatsApp tends to be the fastest. Once you're working with a coordinator, they are your direct point of contact throughout your entire journey.</div></div></div>
+        <div class="faq-item" data-cat="service"><button class="faq-q" onclick="toggleFAQ(this)">Can I choose my own clinic or doctor? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">You always have the final say. We make recommendations based on your specific needs, but we never push you. If you already have a clinic in mind, we're happy to advise on whether it's a good fit, or suggest alternatives you might not have considered.</div></div></div>
+      </div>
+    </div>
+
+    <div id="faq-safety" class="faq-category">
+      <div class="faq-cat-label">Safety &amp; Trust</div>
+      <div class="faq-list">
+        <div class="faq-item" data-cat="safety"><button class="faq-q" onclick="toggleFAQ(this)">How do you verify clinics and doctors? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">Our founder Romie has been researching Seoul's clinic landscape for over 10 years. Every clinic and doctor is verified against four criteria:<br><br><strong>1. Medical track record</strong> — malpractice history reviewed.<br><strong>2. Doctor credentials</strong> — board certification and specialisation confirmed.<br><strong>3. English communication</strong> — doctor and staff English proficiency verified.<br><strong>4. Patient care quality</strong> — testimonials and community feedback reviewed.<div class="faq-highlight">We have turned down popular, well-known clinics that didn't meet our standards.</div></div></div></div>
+        <div class="faq-item" data-cat="safety"><button class="faq-q" onclick="toggleFAQ(this)">Are you an officially licensed agency? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">Yes. Glowup Seoul is a <strong>Ministry of Health &amp; Welfare registered foreign patient attraction agency</strong> in South Korea — the official government registration required to legally operate as a medical tourism facilitator in Korea.<div class="faq-highlight">You can ask us for our registration details at any time.</div></div></div></div>
+        <div class="faq-item" data-cat="safety"><button class="faq-q" onclick="toggleFAQ(this)">What happens if something goes wrong with my treatment? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">If any issue arises, <strong>your coordinator handles it immediately</strong> — contacting the clinic, arranging follow-up, and staying with you until resolved. This is one of the most important reasons to use a concierge service rather than booking alone.</div></div></div>
+        <div class="faq-item" data-cat="safety"><button class="faq-q" onclick="toggleFAQ(this)">I've read scary stories about Korean surgery. How is this different? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">Most negative experiences happen when patients book directly without proper research. <strong>We exist precisely to prevent that.</strong> Our verification process is rigorous, our Sisumate is with you throughout, and your coordinator is reachable the entire time.<div class="faq-highlight">The difference between a bad experience and a great one is often just having the right person in your corner.</div></div></div></div>
+      </div>
+    </div>
+
+    <div id="faq-travel" class="faq-category">
+      <div class="faq-cat-label">Travel &amp; Logistics</div>
+      <div class="faq-list">
+        <div class="faq-item" data-cat="travel"><button class="faq-q" onclick="toggleFAQ(this)">How many days do I need to stay in Seoul? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner"><strong>Skin treatments:</strong> typically <strong>1–2 days</strong>. Some patients combine multiple treatments over 2–3 days.<br><br><strong>Surgery:</strong> plan for a minimum of <strong>7–10 days</strong>, depending on the procedure. Your coordinator will advise on the ideal timeline.</div></div></div>
+        <div class="faq-item" data-cat="travel"><button class="faq-q" onclick="toggleFAQ(this)">Do I need to speak Korean? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">Not at all. Your Sisumate handles all communication at the clinic in real time. Your coordinator communicates with you entirely in English. We also verify that the doctors we recommend can communicate in English.</div></div></div>
+        <div class="faq-item" data-cat="travel"><button class="faq-q" onclick="toggleFAQ(this)">Is it safe to travel to Seoul alone for treatment? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">Absolutely. Seoul is one of the safest cities in the world, and solo medical travel is extremely common here. With Glowup Seoul, your coordinator and Sisumate are your people on the ground.<div class="faq-highlight">First time in Korea? We'll make sure you feel welcome from the moment you land.</div></div></div></div>
+        <div class="faq-item" data-cat="travel"><button class="faq-q" onclick="toggleFAQ(this)">How far in advance should I book? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">We recommend reaching out at least <strong>2–4 weeks before your intended travel dates</strong>. If you have a shorter window, please reach out anyway — we do our best to accommodate urgent requests.</div></div></div>
+      </div>
+    </div>
+
+    <div id="faq-treatment" class="faq-category">
+      <div class="faq-cat-label">Treatments</div>
+      <div class="faq-list">
+        <div class="faq-item" data-cat="treatment"><button class="faq-q" onclick="toggleFAQ(this)">What treatments can you arrange? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner"><strong>Care:</strong> laser resurfacing, Botox and fillers, skin boosters, medical facials, acne and scar treatment, body contouring, hair and scalp therapy.<br><br><strong>Premium Care:</strong> rhinoplasty, double eyelid surgery, facial contouring, fat grafting, liposuction, breast augmentation, and more.</div></div></div>
+        <div class="faq-item" data-cat="treatment"><button class="faq-q" onclick="toggleFAQ(this)">Can I combine multiple treatments in one trip? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">Yes — and many patients do. Your coordinator will help you plan a sensible schedule, making sure treatments are ordered correctly and your skin has time to respond between procedures.<div class="faq-highlight">We'll never let you overload your skin in the name of efficiency.</div></div></div></div>
+        <div class="faq-item" data-cat="treatment"><button class="faq-q" onclick="toggleFAQ(this)">Will I see results before I leave Seoul? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">It depends on the treatment. Some show near-immediate glow; others involve initial redness before results emerge over 1–4 weeks. For surgery, final results develop over several months. <strong>Your coordinator will set honest expectations for your specific treatment.</strong></div></div></div>
+      </div>
+    </div>
+
+    <div id="faq-cost" class="faq-category">
+      <div class="faq-cat-label">Costs &amp; Pricing</div>
+      <div class="faq-list">
+        <div class="faq-item" data-cat="cost"><button class="faq-q" onclick="toggleFAQ(this)">How much do treatments cost in Seoul? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">Treatment costs vary. Generally, many treatments in Seoul are more affordable than equivalent procedures in the US, UK, or Australia. We provide a <strong>full written quote with a clear price breakdown</strong> before anything is booked.<br><br>Rough guide:<br>— Skin boosters / injectables: ₩200,000–₩800,000 (~$150–$600)<br>— Laser treatments: ₩300,000–₩1,500,000 (~$225–$1,100)<br>— Surgical procedures: typically ₩5,000,000+ (~$3,700+)</div></div></div>
+        <div class="faq-item" data-cat="cost"><button class="faq-q" onclick="toggleFAQ(this)">Do I pay Glowup Seoul, or the clinic directly? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">You pay the clinic directly for your treatment. Glowup Seoul does not handle any treatment payments. Our concierge service is free — we are paid by our partner clinics separately as part of a standard referral arrangement.</div></div></div>
+        <div class="faq-item" data-cat="cost"><button class="faq-q" onclick="toggleFAQ(this)">Will using a concierge make my treatment more expensive? <div class="faq-icon">+</div></button><div class="faq-a"><div class="faq-a-inner">No. Our service does not increase the price you pay. The clinics set their own prices, and our referral arrangement is factored into their existing marketing budget — not added on top of what you pay.<div class="faq-highlight">You get more support, better guidance, and no extra cost.</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--deep);padding:5rem 3rem">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center">
+      <div>
+        <h2 class="section-h2 light">Still have a <em>question?</em></h2>
+        <p style="font-size:0.86rem;color:rgba(255,255,255,0.45);line-height:1.9;margin-bottom:2rem">Just ask. There's no question too small or too sensitive. Your coordinator will give you an honest, personal answer.</p>
+        <a class="btn-rose" onclick="showPage('contact')">Ask Us Directly</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.8rem">
+        <a href="https://wa.me/821064871060" style="display:flex;align-items:center;gap:1.1rem;padding:1rem 1.3rem;border:1px solid rgba(255,255,255,0.1);text-decoration:none"><div style="font-size:1rem;width:28px;text-align:center">💬</div><div><div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:2px">WhatsApp</div><div style="font-size:0.83rem;color:rgba(255,255,255,0.7)">+82 10 6487 1060</div></div></a>
+        <a href="mailto:glowupinseoul@gmail.com" style="display:flex;align-items:center;gap:1.1rem;padding:1rem 1.3rem;border:1px solid rgba(255,255,255,0.1);text-decoration:none"><div style="font-size:1rem;width:28px;text-align:center">✉</div><div><div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:2px">Email</div><div style="font-size:0.83rem;color:rgba(255,255,255,0.7)">glowupinseoul@gmail.com</div></div></a>
+        <div style="padding:0.9rem 1.3rem;border:1px solid rgba(255,255,255,0.07)"><div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:0.25rem">Available</div><div style="font-size:0.82rem;color:rgba(255,255,255,0.5)">7 days a week · Reply within 24 hours</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div style="padding:7rem 3rem 4rem;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start">
+    <div>
+      <div class="hero-label">Get in Touch</div>
+      <h1 class="page-h1" style="font-size:3rem">Let's start your <em>Seoul journey.</em></h1>
+      <p style="font-size:0.87rem;color:var(--muted);line-height:1.95;max-width:400px;margin-bottom:2rem">Reach out however feels easiest. No commitment, no pressure — just an honest conversation about what you're hoping to do.</p>
+      <a href="https://wa.me/821064871060" class="contact-opt">
+        <div class="opt-icon" style="background:#25D366"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <div><div class="opt-label">WhatsApp — Fastest Response</div><div class="opt-val">+82 10 6487 1060</div></div>
+        <div style="margin-left:auto;font-size:0.75rem;color:var(--muted)">→</div>
+      </a>
+      <a href="mailto:glowupinseoul@gmail.com" class="contact-opt">
+        <div class="opt-icon" style="background:var(--light-rose)">✉</div>
+        <div><div class="opt-label">Email</div><div class="opt-val">glowupinseoul@gmail.com</div></div>
+        <div style="margin-left:auto;font-size:0.75rem;color:var(--muted)">→</div>
+      </a>
+      <div style="display:flex;align-items:center;gap:0.8rem;padding:0.9rem 1.2rem;background:var(--light-rose);border:1px solid var(--border);font-size:0.79rem;color:var(--muted)">
+        🕐 Available <strong style="color:var(--deep);margin:0 0.2rem">7 days a week</strong> · Reply within <strong style="color:var(--deep);margin:0 0.2rem">24 hours</strong>
+      </div>
+    </div>
+    <div class="form-card">
+      <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm);margin-bottom:1.4rem">Free Consultation Request</div>
+      <div class="form-row">
+        <div><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="Your name"/></div>
+        <div><label class="form-label">Country</label><input type="text" class="form-input" placeholder="Where you're from"/></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="your@email.com"/></div>
+      <div class="form-group"><label class="form-label">WhatsApp Number (optional)</label><input type="text" class="form-input" placeholder="+1 234 567 8900"/></div>
+      <div class="form-group"><label class="form-label">Service Interest</label><select class="form-select"><option value="">Select a service type...</option><option>✦ Care — Skin treatment (laser, injectables, facials)</option><option>◈ Premium Care — Surgery (rhinoplasty, contouring, etc.)</option><option>Not sure yet — need advice</option></select></div>
+      <div class="form-group"><label class="form-label">Approximate Travel Dates</label><input type="text" class="form-input" placeholder="e.g. March 2025, flexible, not sure yet..."/></div>
+      <div class="form-group"><label class="form-label">Tell us about your skin concern or goals</label><textarea class="form-textarea" rows="4" placeholder="Share as much or as little as you'd like — no detail is too small..."></textarea></div>
+      <button class="submit-btn" onclick="handleSubmit()">Send My Consultation Request →</button>
+      <p style="font-size:0.7rem;color:var(--muted);text-align:center;margin-top:0.8rem;line-height:1.6">100% free · No commitment · We reply within 24 hours</p>
+    </div>
+  </div>
+
+  <div style="background:var(--light-rose);padding:4rem 3rem">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="section-label">What Happens Next</div>
+      <h2 class="section-h2">After you <em>reach out.</em></h2>
+      <div class="next-steps">
+        <div class="next-card"><div class="next-num">01</div><div class="next-title">We reply personally</div><p class="next-desc">Romie or a coordinator responds directly — not a bot, not a template. Usually within a few hours.</p></div>
+        <div class="next-card"><div class="next-num">02</div><div class="next-title">We learn about you</div><p class="next-desc">A short consultation over WhatsApp or call to understand your goals, preferences, and timeline.</p></div>
+        <div class="next-card"><div class="next-num">03</div><div class="next-title">We send your options</div><p class="next-desc">A curated recommendation with clinic details, doctor profile, and a full written quote — no surprises.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-wrap">
+    <div class="footer-logo-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3C10 3 6 6 6 10C6 13 8 15 10 16C12 15 14 13 14 10C14 6 10 3 10 3Z" fill="white" opacity="0.95"/><circle cx="10" cy="10" r="2" fill="white" opacity="0.65"/></svg></div>
+    <div class="footer-logo-text">GLOWUP <span>SEOUL</span></div>
+  </div>
+  <div class="footer-reg">Ministry of Health &amp; Welfare Registered Foreign Patient Attraction Agency · Korea</div>
+  <div class="footer-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('services')">Services</a>
+    <a onclick="showPage('howitworks')">How It Works</a>
+    <a onclick="showPage('about')">About Us</a>
+    <a onclick="showPage('faq')">FAQ</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Glowup Seoul · glowupinseoul@gmail.com · +82 10 6487 1060 · Gangnam-gu, Seoul, South Korea</div>
+</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  var navEl=document.getElementById('nav-'+id);
+  if(navEl)navEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('nav-links').classList.remove('open');
+}
+function toggleMenu(){document.getElementById('nav-links').classList.toggle('open');}
+function showTier(tier){
+  document.querySelectorAll('.tier-content').forEach(el=>el.classList.remove('visible'));
+  document.querySelectorAll('.tier-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tier-'+tier).classList.add('visible');
+  if(tier==='care')document.querySelectorAll('.tier-btn')[0].classList.add('active');
+  else document.querySelectorAll('.tier-btn')[1].classList.add('active');
+}
+function showTimeline(type,btn){
+  document.querySelectorAll('.tl-timeline').forEach(el=>el.classList.remove('visible'));
+  document.querySelectorAll('.tl-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tl-'+type).classList.add('visible');
+  btn.classList.add('active');
+}
+function toggleFAQ(btn){
+  var item=btn.closest('.faq-item');
+  var ans=item.querySelector('.faq-a');
+  var isOpen=ans.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.faq-q.open').forEach(q=>q.classList.remove('open'));
+  if(!isOpen){ans.classList.add('open');btn.classList.add('open');}
+}
+function showFAQCat(cat,btn){
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  if(cat==='all'){document.querySelectorAll('.faq-category').forEach(c=>{c.classList.add('visible');c.style.display='block';});}
+  else{
+    document.querySelectorAll('.faq-category').forEach(c=>{c.classList.remove('visible');c.style.display='none';});
+    var el=document.getElementById('faq-'+cat);
+    if(el){el.classList.add('visible');el.style.display='block';}
+  }
+}
+function jumpFAQ(cat){
+  showPage('faq');
+  setTimeout(function(){
+    document.querySelectorAll('.faq-category').forEach(c=>{c.classList.remove('visible');c.style.display='none';});
+    document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+    var el=document.getElementById('faq-'+cat);
+    if(el){el.classList.add('visible');el.style.display='block';}
+  },100);
+}
+function filterFAQ(val){
+  var q=val.toLowerCase().trim();
+  document.querySelectorAll('.faq-category').forEach(c=>{c.style.display='block';c.classList.add('visible');});
+  if(!q){showFAQCat('all',document.querySelectorAll('.cat-tab')[0]);return;}
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var text=item.querySelector('.faq-q').textContent.toLowerCase();
+    item.style.display=text.includes(q)?'block':'none';
+  });
+}
+function handleSubmit(){alert('Thank you! We\'ll be in touch within 24 hours.\nYou can also reach us directly on WhatsApp: +82 10 6487 1060');}
+</script>
+</body>
+</html>
